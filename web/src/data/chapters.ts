@@ -29,18 +29,23 @@ export const chapters: AssessmentChapter[] = [
     id: "part-2-api-integration",
     title: "Part 2 - OpenAI Campaign Insights",
     assessmentPart: "part-2",
-    summary: "The dashboard will request structured OpenAI insights from the backend.",
-    artifactLabel: "Insights panel placeholder",
-    artifactStatus: "placeholder",
-    validationLabel: "Future validation: mocked OpenAI, Zod response schema, loading/error states",
+    summary: "Selected campaign datasets can be sent to the API for structured OpenAI insights.",
+    artifactLabel: "Campaign Insights",
+    artifactStatus: "ready",
+    artifactKind: "campaign-insights",
+    validationLabel: "Validation: mocked OpenAI, Zod response schema, no-key/provider/validation states",
     dialogue: [
       {
         speaker: "Guide",
-        text: "We chose the OpenAI API option to summarize campaign performance in plain English."
+        text: "Part 2 uses the selected stored CSV as the input for OpenAI-backed campaign insights."
       },
       {
         speaker: "Engineer",
-        text: "The backend will validate structured insight JSON before the frontend turns it into callouts."
+        text: "The API builds the prompt, keeps the OpenAI key in environment config, and treats a missing key as a visible unavailable state."
+      },
+      {
+        speaker: "Engineer",
+        text: "Model output is validated with Zod before the frontend turns the summary, campaign callouts, and suggested action into UI."
       }
     ]
   },
@@ -48,14 +53,23 @@ export const chapters: AssessmentChapter[] = [
     id: "part-3-bug-hunt",
     title: "Part 3 - Bug Hunt",
     assessmentPart: "part-3",
-    summary: "Each intentional Express bug will be fixed and explained clearly.",
-    artifactLabel: "Bug explanation cards placeholder",
-    artifactStatus: "placeholder",
-    validationLabel: "Future validation: five fixes with current, expected, and corrected behavior",
+    summary: "Each intentional Express bug is fixed and explained with validation evidence.",
+    artifactLabel: "Bug Hunt Fixes",
+    artifactStatus: "ready",
+    artifactKind: "bug-hunt",
+    validationLabel: "Validation: five Vitest cases for middleware, ROAS, safe errors, filtering, and summary aggregation",
     dialogue: [
       {
         speaker: "Guide",
-        text: "This chapter will show not only what changed, but why each bug matters."
+        text: "Part 3 starts from the provided Express fixture and keeps that original file preserved for review."
+      },
+      {
+        speaker: "Engineer",
+        text: "The corrected TypeScript module isolates the five fixes from the production campaign dashboard and insights routes."
+      },
+      {
+        speaker: "Engineer",
+        text: "Each card names the symptom, root cause, fix, and the Vitest case that proves the behavior."
       }
     ]
   },
@@ -63,29 +77,47 @@ export const chapters: AssessmentChapter[] = [
     id: "part-4-system-design",
     title: "Part 4 - System Design",
     assessmentPart: "part-4",
-    summary: "Architecture options will be compared before selecting the final written answer.",
-    artifactLabel: "System design options placeholder",
-    artifactStatus: "placeholder",
-    validationLabel: "Future validation: options markdown plus selected 300-500 word response",
+    summary: "Architecture options are compared before presenting the selected written answer.",
+    artifactLabel: "System Design Final Answer",
+    artifactStatus: "ready",
+    artifactKind: "system-design",
+    validationLabel: "Validation: options markdown, word count, topic coverage, and Part 4 UI tests",
     dialogue: [
       {
         speaker: "Guide",
-        text: "We will compare simple, balanced, and event-driven designs before choosing the final answer."
+        text: "Part 4 starts with the architecture tradeoffs in Markdown, then presents the selected answer directly in the chapter."
+      },
+      {
+        speaker: "Engineer",
+        text: "The chosen design is the balanced production option: Express receivers, a durable queue, PostgreSQL rollups, and SSE with polling fallback."
+      },
+      {
+        speaker: "Engineer",
+        text: "The artifact keeps the final answer first, then shows the alternatives and validation coverage for quick review."
       }
     ]
   },
   {
     id: "final-submission",
-    title: "Final Submission",
+    title: "Thank You",
     assessmentPart: "final",
-    summary: "The last chapter will collect setup, validation, limitations, and submission notes.",
-    artifactLabel: "Submission checklist placeholder",
+    summary:
+      "Thank you for the opportunity. I focused on making each challenge easy to review, pleasant to navigate, and clear about the engineering decisions behind it.",
+    artifactLabel: "Thank you for the opportunity",
     artifactStatus: "placeholder",
-    validationLabel: "Future validation: complete run instructions and evidence",
+    validationLabel: "Final polish will collect setup commands, validation evidence, limitations, and submission notes",
     dialogue: [
       {
         speaker: "Guide",
-        text: "The final pass should make the reviewer's path boring in the best possible way: run, inspect, verify."
+        text: "Thank you for the challenge and the opportunity. I wanted the review experience to feel thoughtful, visual, and easy to follow from one exercise to the next."
+      },
+      {
+        speaker: "Engineer",
+        text: "The goal was not only to solve each part, but to make the solution comfortable for the SkyHouse team to inspect: clear artifacts, visible evidence, and a friendly path through the work."
+      },
+      {
+        speaker: "Guide",
+        text: "Have a great weekend, and thank you for taking the time to review the project."
       }
     ]
   }

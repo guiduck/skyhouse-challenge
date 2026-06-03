@@ -40,3 +40,11 @@ textarea,
 select {
   font: inherit;
 }
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

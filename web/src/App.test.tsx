@@ -75,7 +75,7 @@ describe("App shell", () => {
     expect(screen.getByLabelText(/dialogue/i)).toBeInTheDocument();
   });
 
-  it("navigates between placeholder chapters", async () => {
+  it("navigates to the Part 2 insights artifact", async () => {
     const user = userEvent.setup();
     renderApp();
 
@@ -83,7 +83,48 @@ describe("App shell", () => {
     await user.click(screen.getByRole("button", { name: /openai campaign insights/i }));
 
     expect(screen.getByRole("heading", { name: /openai campaign insights/i })).toBeInTheDocument();
-    expect(screen.getByText(/Insights panel placeholder/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: /campaign insights/i })).toBeInTheDocument();
+    expect(screen.getByText(/full import/i)).toBeInTheDocument();
+  });
+
+  it("navigates to the Part 3 bug hunt artifact", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("button", { name: /start review/i }));
+    await user.click(screen.getByRole("button", { name: /bug hunt/i }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /bug hunt/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /bug hunt fixes/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(5);
+    expect(screen.getAllByText(/validation evidence/i)).toHaveLength(5);
+  });
+
+  it("navigates to the Part 4 system design artifact", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("button", { name: /start review/i }));
+    await user.click(screen.getByRole("button", { name: /system design/i }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /system design/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /system design final answer/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /selected final answer/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /architecture alternatives/i })).toBeInTheDocument();
+    expect(screen.getByText(/docs\/system-design-options\.md/i)).toBeInTheDocument();
+  });
+
+  it("moves to the next exercise from the last dialogue beat", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("button", { name: /start review/i }));
+    await user.click(screen.getByRole("button", { name: /^next$/i }));
+    await user.click(screen.getByRole("button", { name: /^next$/i }));
+    await user.click(screen.getByRole("button", { name: /next exercise/i }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /openai campaign insights/i })).toBeInTheDocument();
+    expect(window.location.search).toContain(`chapter=${chapters[1].id}`);
   });
 
   it("renders every placeholder chapter from navigation", async () => {

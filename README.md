@@ -1,58 +1,164 @@
 # SkyHouse Challenge
 
-Interactive fullstack technical assessment for the SkyHouse Agency Full Stack Developer role.
+Thank you for the opportunity to complete the SkyHouse Agency challenge.
 
-The product is a Node.js and React campaign dashboard presented as a compact visual novel. The user moves through a welcome screen and four assessment chapters, each combining the working deliverable with plain-English explanation, validation evidence, and submission-ready notes.
+I focused on meeting the technical requirements of the assessment, but I also wanted to care about
+the review experience itself. The project is designed as a clear, visual, navigable presentation so
+the SkyHouse team can move through each exercise without hunting for context across disconnected
+files.
 
-## Challenge Parts
+## About The Challenge
 
-1. MVP campaign performance dashboard from CSV data.
-2. Third-party API integration, preferably OpenAI campaign insights.
-3. Bug hunt for a provided Express backend with five intentional bugs.
-4. Written system design response for reliable webhook ingestion and live dashboards.
+The assessment asks for a fullstack campaign performance experience:
 
-## Intended Experience
+1. **Part 1 - Campaign Dashboard**: read campaign CSV data, calculate metrics, and show a dashboard.
+2. **Part 2 - OpenAI Campaign Insights**: integrate with an external API to generate campaign
+   insights.
+3. **Part 3 - Bug Hunt**: fix five intentional bugs in an Express backend and explain the fixes.
+4. **Part 4 - System Design**: describe how I would design a reliable system for real-time
+   conversion events and live dashboard updates.
 
-- A welcome screen introduces the SkyHouse assessment and sets expectations.
-- Each chapter has dialogue-driven framing, the actual technical artifact, and visible tests or validation output.
-- The dashboard remains professional and readable, not hidden behind the story layer.
-- The final chapter packages the written answer, bug explanations, and run instructions for review.
+Instead of presenting only isolated screens, I organized the work as a small review journey.
 
-## Proposed Stack
+## Visual-Novel Inspired Experience
 
-- Frontend: React with Vite, TypeScript, shadcn/ui, Tailwind CSS, TanStack Query, accessible
-  component patterns, and focused visual-novel state.
-- Backend: Node.js, Express, TypeScript, CSV ingestion, Zod validation, OpenAI integration, and API
-  routes.
-- Persistence: local Docker PostgreSQL for imported CSV datasets and derived campaign records.
-- Testing: unit tests for metrics/parsing, API tests for Express routes, and Playwright smoke tests for the main journey.
-- Deployment target: Vercel or a similarly simple preview target, with clear local run instructions.
+The interface is inspired by visual novels and narrative games: the reviewer starts from an intro
+screen, chooses chapters, advances dialogue, and sees each technical artifact inside the same flow.
 
-## Current Implementation
+My goal was to make the presentation feel closer to a guided product walkthrough than a raw code
+repository. Each chapter combines:
 
-S01 is implemented as a TypeScript monorepo with:
+- the real exercise deliverable;
+- short explanations of technical decisions;
+- visible validation evidence;
+- navigation to the next exercise.
 
-- `api/`: Express API shell with response envelopes, Zod-ready environment validation, safe error
-  handling, and `GET /api/health`.
-- `web/`: React/Vite visual-novel app shell with welcome screen, chapter navigation, dialogue
-  controls, shadcn-compatible primitives, Tailwind CSS, and TanStack Query provider setup.
-- `data/`: reserved CSV fixture area with the SkyHouse sample campaign data.
-- `docker-compose.yml`: local PostgreSQL baseline for campaign imports.
+I wanted the review path to feel clear, visual, progressive, and pleasant for the SkyHouse team.
 
-S02 implements Part 1 Campaign Dashboard MVP with:
+## What Is Implemented
 
-- seeded campaign data from `data/campaigns.csv`.
-- Express endpoints for active campaign dataset retrieval and CSV upload.
-- backend CSV parsing, validation, metric calculation, filtering, and safe error envelopes.
-- local PostgreSQL persistence for seed/upload imports, campaign records, and validation issues.
-- React dashboard artifact with upload control, summary bar, minimum ROAS filter, campaign table,
-  accessible ROAS status labels, revenue-by-campaign chart, loading/error/empty states, and
-  validation feedback.
+### Part 1 - Campaign Dashboard
 
-OpenAI calls, bug-hunt fixes, the system design answer, deployment automation, and final polish
-remain scoped to later specs.
+- Seed CSV at `data/campaigns.csv`.
+- CSV upload from the frontend.
+- Backend parsing and validation.
+- Local PostgreSQL persistence.
+- Campaign metrics: spend, revenue, conversions, ROAS, and CPA.
+- Minimum ROAS filtering.
+- Summary cards, campaign table, and revenue-by-campaign chart.
 
-## Local Setup
+### Part 2 - OpenAI Campaign Insights
+
+- `POST /api/campaigns/insights`.
+- Backend-owned prompt construction from the selected dataset.
+- OpenAI key kept environment-only.
+- Safe no-key state when `OPENAI_API_KEY` is not configured.
+- Zod validation for model responses.
+- UI states for loading, unavailable, error, and success.
+
+### Part 3 - Bug Hunt
+
+- Original fixture preserved under `references/bug-hunt/`.
+- Corrected isolated implementation under `api/src/bug-hunt/`.
+- Five tests covering:
+  - `express.json()`;
+  - correct ROAS formula;
+  - safe error response;
+  - numeric ROAS filtering;
+  - numeric spend aggregation.
+- Visual cards with before/after code, symptom, root cause, fix, and validation evidence.
+
+### Part 4 - System Design
+
+- Detailed options document at `docs/system-design-options.md`.
+- Comparison between three paths:
+  - simple MVP;
+  - balanced production;
+  - more scalable event-driven architecture.
+- Final answer selects the balanced production option while explaining how I would evolve from the
+  MVP toward a larger architecture if volume justified it.
+- Plain-English blocks explain terms such as webhook, queue, worker, SSE, and event bus.
+
+## Chosen Architecture
+
+The project uses a straightforward architecture with clear responsibilities.
+
+### Frontend
+
+- React + Vite + TypeScript.
+- Tailwind CSS.
+- shadcn-compatible components.
+- TanStack Query for server state.
+- Feature-based organization so each assessment part stays isolated.
+
+The frontend owns:
+
+- chapter navigation;
+- visual-novel dialogue;
+- dashboard and visual artifacts;
+- loading, error, empty, and success states;
+- technical explanations and visible evidence.
+
+### Backend
+
+- Node.js + Express + TypeScript.
+- Zod for validation.
+- Local PostgreSQL through Docker.
+- `csv-parse` for CSV parsing.
+- Vitest and Supertest for tests.
+
+The backend owns:
+
+- CSV parsing and validation;
+- import and campaign persistence;
+- metric calculation;
+- dashboard endpoints;
+- safe OpenAI integration;
+- safe API error envelopes.
+
+### System Design Direction
+
+For the architecture exercise, I chose an evolutionary approach:
+
+1. Start with a simple MVP to validate the product and data model.
+2. Evolve to a balanced architecture with queues, workers, retries, idempotency, and SSE.
+3. Move toward an event bus and stream processing if event volume becomes very high.
+
+This balances pragmatism and seniority: build something realistic first, while keeping a clear path
+toward reliability and scale.
+
+## Folder Structure
+
+```text
+.
+|-- api/
+|   `-- src/
+|       |-- campaigns/          # campaign domain, metrics, parsing, and insights
+|       |-- bug-hunt/           # isolated Part 3 bug-fix implementation
+|       |-- db/                 # PostgreSQL connection and migrations
+|       |-- http/               # response envelopes and HTTP helpers
+|       `-- routes/             # Express routes
+|-- data/
+|   `-- campaigns.csv           # challenge seed CSV
+|-- docs/
+|   |-- assessment.md           # assessment source
+|   |-- architecture.md         # project architecture notes
+|   |-- system-design-options.md# detailed Part 4 options
+|   `-- handoff.md              # current state and validation notes
+|-- references/
+|   `-- bug-hunt/               # original bug-hunt fixture
+|-- specs/
+|   `-- */                      # Spec Kit specs, plans, and tasks
+`-- web/
+    `-- src/
+        |-- components/         # shell, dialogue, and primitives
+        |-- data/               # assessment chapters
+        |-- features/           # dashboard, insights, bug hunt, and system design
+        |-- hooks/              # frontend integration hooks
+        `-- types/              # frontend shared types
+```
+
+## How To Run
 
 Install dependencies:
 
@@ -60,45 +166,51 @@ Install dependencies:
 npm install
 ```
 
-Run validation:
-
-```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-```
-
-Start local services:
+Start the local database and run migrations:
 
 ```bash
 npm run db:up
 npm run db:migrate
+```
+
+Run API and web:
+
+```bash
 npm run dev:api
 npm run dev:web
 ```
 
-Useful local URLs:
+Useful URLs:
 
 - Web app: `http://127.0.0.1:5173`
 - API health: `http://localhost:3000/api/health`
 - Campaign dashboard API: `http://localhost:3000/api/campaigns`
-- PostgreSQL host port: `5433` by default, mapped to container port `5432`
+- Campaign insights API: `http://localhost:3000/api/campaigns/insights`
 
-## Workflow
+## Validation
 
-This repository uses GitHub Spec Kit artifacts in `.specify/` and `specs/`.
+```bash
+npm run test
+npm run typecheck
+npm run lint
+npm run build
+```
 
-Recommended order:
+## Optional Environment Variables
 
-1. Finalize the project constitution using `docs/next-spec-prompt.md`.
-2. Create one focused spec for foundation and application shell.
-3. Create one focused spec per assessment part.
-4. Create one closeout spec for final polish, submission notes, and deployment verification.
-5. Keep `docs/handoff.md`, `docs/roadmap.md`, and `docs/next-spec-prompt.md` current after every implementation step.
+```bash
+OPENAI_API_KEY=...
+OPENAI_MODEL=...
+```
 
-## Reference Projects
+If `OPENAI_API_KEY` is not configured, Part 2 still works locally and shows a safe unavailable
+integration state.
 
-- `guiduck/metrobi`: challenge-per-module organization with tests and interactive explanations.
-- `guiduck/tic-tac-toe`: visual-novel style intro, dialogue context, routing, hooks, and reusable screen organization.
+## Thank You
 
+Thank you again for the challenge and the opportunity.
+
+I tried to treat the review experience as part of the product: not only making the features work,
+but also making the reviewer path clearer, more visual, and more pleasant. I hope the chapter-based
+experience helps show both the technical implementation and the care put into product thinking,
+communication, and delivery.

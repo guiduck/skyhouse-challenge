@@ -1,7 +1,10 @@
 import type { AssessmentChapter } from "@/types/assessment";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { BugHuntPanel } from "@/features/bug-hunt/components/BugHuntPanel";
 import { CampaignDashboard } from "@/features/campaign-dashboard/components/CampaignDashboard";
+import { CampaignInsightsPanel } from "@/features/campaign-insights/components/CampaignInsightsPanel";
+import { SystemDesignPanel } from "@/features/system-design/components/SystemDesignPanel";
 
 type ArtifactPlaceholderProps = {
   chapter: AssessmentChapter;
@@ -10,6 +13,18 @@ type ArtifactPlaceholderProps = {
 export function ArtifactPlaceholder({ chapter }: ArtifactPlaceholderProps) {
   if (chapter.artifactKind === "campaign-dashboard") {
     return <CampaignDashboard />;
+  }
+
+  if (chapter.artifactKind === "campaign-insights") {
+    return <CampaignInsightsPanel />;
+  }
+
+  if (chapter.artifactKind === "bug-hunt") {
+    return <BugHuntPanel />;
+  }
+
+  if (chapter.artifactKind === "system-design") {
+    return <SystemDesignPanel />;
   }
 
   return (

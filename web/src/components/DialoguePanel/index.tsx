@@ -5,12 +5,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type DialoguePanelProps = {
   dialogue: DialogueBeat[];
+  nextChapterTitle?: string;
+  onSelectNextChapter?: () => void;
 };
 
-export function DialoguePanel({ dialogue }: DialoguePanelProps) {
+export function DialoguePanel({ dialogue, nextChapterTitle, onSelectNextChapter }: DialoguePanelProps) {
   const [index, setIndex] = useState(0);
   const [visibleText, setVisibleText] = useState("");
   const activeBeat = useMemo(() => dialogue[index] ?? null, [dialogue, index]);
+  const isLastBeat = index === dialogue.length - 1;
 
   useEffect(() => {
     setIndex(0);
@@ -69,9 +72,18 @@ export function DialoguePanel({ dialogue }: DialoguePanelProps) {
             <Button variant="secondary" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
               Previous
             </Button>
-            <Button onClick={() => setIndex((value) => Math.min(dialogue.length - 1, value + 1))} disabled={index === dialogue.length - 1}>
-              Next
-            </Button>
+            {isLastBeat ? (
+              <Button
+                onClick={onSelectNextChapter}
+                disabled={!onSelectNextChapter}
+                aria-label={nextChapterTitle ? "Next exercise" : "No next exercise"}
+                title={nextChapterTitle ? `Go to ${nextChapterTitle}` : undefined}
+              >
+                {nextChapterTitle ? "Next exercise" : "Finished"}
+              </Button>
+            ) : (
+              <Button onClick={() => setIndex((value) => Math.min(dialogue.length - 1, value + 1))}>Next</Button>
+            )}
           </div>
         </div>
       </CardContent>

@@ -10,7 +10,9 @@ type ChapterShellProps = {
 };
 
 export function ChapterShell({ chapters, activeChapter, onSelectChapter }: ChapterShellProps) {
-  const activeIndex = chapters.findIndex((chapter) => chapter.id === activeChapter.id) + 1;
+  const activeChapterIndex = chapters.findIndex((chapter) => chapter.id === activeChapter.id);
+  const activeIndex = activeChapterIndex + 1;
+  const nextChapter = chapters[activeChapterIndex + 1];
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-5 px-5 py-6">
@@ -25,7 +27,11 @@ export function ChapterShell({ chapters, activeChapter, onSelectChapter }: Chapt
       </header>
       <section className="flex flex-1 flex-col gap-5">
         <ArtifactPlaceholder chapter={activeChapter} />
-        <DialoguePanel dialogue={activeChapter.dialogue} />
+        <DialoguePanel
+          dialogue={activeChapter.dialogue}
+          nextChapterTitle={nextChapter?.title}
+          onSelectNextChapter={nextChapter ? () => onSelectChapter(nextChapter.id) : undefined}
+        />
       </section>
     </main>
   );
