@@ -114,6 +114,19 @@ describe("App shell", () => {
     expect(screen.getByText(/docs\/system-design-options\.md/i)).toBeInTheDocument();
   });
 
+  it("renders the final thank-you chapter without placeholder validation copy", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("button", { name: /start review/i }));
+    await user.click(screen.getByRole("button", { name: /thank you/i }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /thank you/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /thank you for the opportunity/i })).toBeInTheDocument();
+    expect(screen.getByText(/thank you for reviewing the project/i)).toBeInTheDocument();
+    expect(screen.queryByText(/final polish will collect/i)).not.toBeInTheDocument();
+  });
+
   it("moves to the next exercise from the last dialogue beat", async () => {
     const user = userEvent.setup();
     renderApp();

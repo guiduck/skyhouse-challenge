@@ -13,6 +13,6 @@ export type AssessmentChapter = {
   dialogue: DialogueBeat[];
   artifactLabel: string;
   artifactStatus: "placeholder" | "ready";
-  artifactKind?: "campaign-dashboard" | "campaign-insights" | "bug-hunt" | "system-design";
+  artifactKind?: "campaign-dashboard" | "campaign-insights" | "bug-hunt" | "system-design" | "thank-you";
   validationLabel: string;
 };

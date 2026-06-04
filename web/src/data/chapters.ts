@@ -104,7 +104,8 @@ export const chapters: AssessmentChapter[] = [
     summary:
       "Thank you for the opportunity. I focused on making each challenge easy to review, pleasant to navigate, and clear about the engineering decisions behind it.",
     artifactLabel: "Thank you for the opportunity",
-    artifactStatus: "placeholder",
+    artifactStatus: "ready",
+    artifactKind: "thank-you",
     validationLabel: "Final polish will collect setup commands, validation evidence, limitations, and submission notes",
     dialogue: [
       {

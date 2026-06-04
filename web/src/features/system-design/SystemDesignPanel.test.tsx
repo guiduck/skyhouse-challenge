@@ -39,15 +39,14 @@ describe("SystemDesignPanel", () => {
     expect(screen.getByText(/system-design-content\.test\.ts/i)).toBeInTheDocument();
   });
 
-  it("shows the staged evolution path and plain-English terms", () => {
+  it("shows the staged system design solutions", () => {
     render(<SystemDesignPanel />);
 
-    expect(screen.getByRole("region", { name: /evolution path/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /system design solutions/i })).toBeInTheDocument();
     expect(screen.getByText(/mvp: small front desk/i)).toBeInTheDocument();
     expect(screen.getByText(/production: front desk plus back office/i)).toBeInTheDocument();
-    expect(screen.getByText(/scale: mmo event world/i)).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /simple term explanations/i })).toBeInTheDocument();
-    expect(screen.getByText(/^Webhook$/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Event bus$/i)).toBeInTheDocument();
+    expect(screen.getByText(/scale: event bus architecture/i)).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /simple term explanations/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/plain-english terms/i)).not.toBeInTheDocument();
   });
 });

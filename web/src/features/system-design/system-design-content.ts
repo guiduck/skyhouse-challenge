@@ -36,10 +36,6 @@ export type SystemDesignContent = {
     analogy: string;
     explanation: string;
   }[];
-  glossary: {
-    term: string;
-    explanation: string;
-  }[];
   options: SystemDesignOption[];
   requiredTopics: RequiredTopic[];
 };
@@ -63,32 +59,10 @@ export const systemDesignContent: SystemDesignContent = {
         "Move to option 2 with a queue, workers, retries, idempotency, rollups, SSE, and polling fallback."
     },
     {
-      title: "Scale: MMO event world",
-      analogy: "Thousands of actions flow through a central world server so many systems can react.",
+      title: "Scale: event bus architecture",
+      analogy: "A central event stream lets many systems react to high-volume conversion activity.",
       explanation:
         "If event volume becomes huge, evolve toward option 3 with an event bus, stream processing, and analytics storage."
-    }
-  ],
-  glossary: [
-    {
-      term: "Webhook",
-      explanation: "Another platform calls our API to say something happened, like a conversion."
-    },
-    {
-      term: "Queue",
-      explanation: "A waiting line for work, so the API can respond quickly and workers process jobs safely."
-    },
-    {
-      term: "Worker",
-      explanation: "A background process that picks jobs from the queue and does the slower processing."
-    },
-    {
-      term: "SSE",
-      explanation: "Server-sent events: a simple one-way live connection where the server pushes dashboard updates."
-    },
-    {
-      term: "Event bus",
-      explanation: "A central stream of events that many services can read from, useful when volume gets very large."
     }
   ],
   options: [

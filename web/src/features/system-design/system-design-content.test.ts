@@ -57,18 +57,11 @@ describe("systemDesignContent", () => {
     expect(systemDesignContent.finalAnswer).toMatch(/poll/i);
   });
 
-  it("explains a staged path from MVP to production and scale", () => {
+  it("explains a staged path from MVP to production and event-bus scale", () => {
     expect(systemDesignContent.evolutionSteps.map((step) => step.title)).toEqual([
       "MVP: small front desk",
       "Production: front desk plus back office",
-      "Scale: MMO event world"
-    ]);
-    expect(systemDesignContent.glossary.map((item) => item.term)).toEqual([
-      "Webhook",
-      "Queue",
-      "Worker",
-      "SSE",
-      "Event bus"
+      "Scale: event bus architecture"
     ]);
   });
 });
